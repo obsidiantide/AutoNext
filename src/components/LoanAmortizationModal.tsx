@@ -6,16 +6,10 @@ import {
   X, 
   Table, 
   Calendar, 
-  TrendingDown, 
   Sparkles, 
   Download, 
   Copy, 
   Check, 
-  ArrowRight, 
-  SlidersHorizontal,
-  FileSpreadsheet,
-  Building2,
-  DollarSign
 } from 'lucide-react';
 import { useScrollLock } from '../hooks/useScrollLock';
 import { useKeyPress } from '../hooks/useKeyPress';

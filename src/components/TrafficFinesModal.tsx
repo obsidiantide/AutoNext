@@ -25,7 +25,6 @@ import {
   X,
   Search,
   ShieldAlert,
-  ShieldCheck,
   CreditCard,
   Camera,
   Calendar,
@@ -36,16 +35,11 @@ import {
   FileText,
   Copy,
   Printer,
-  Car,
-  QrCode,
   Gauge,
   Sparkles,
   Award,
-  Zap,
   Info,
   Check,
-  ChevronRight,
-  ExternalLink,
 } from 'lucide-react';
 
 export interface TrafficFinesModalProps {
