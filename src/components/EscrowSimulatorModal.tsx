@@ -54,14 +54,15 @@ export interface EscrowSimulatorModalProps {
 
 type TabType = 'identity' | 'escrow' | 'timeline' | 'certificate';
 
-export const EscrowSimulatorModal: React.FC<EscrowSimulatorModalProps> = ({
+type EscrowSimulatorModalContentProps = Omit<EscrowSimulatorModalProps, 'vehicle'> & { vehicle: Vehicle };
+
+const EscrowSimulatorModalContent: React.FC<EscrowSimulatorModalContentProps> = ({
   isOpen,
   vehicle,
   currency,
   lang,
   onClose,
 }) => {
-  if (!isOpen || !vehicle) return null;
 
   const [activeTab, setActiveTab] = useState<TabType>('identity');
 
@@ -1079,3 +1080,7 @@ export const EscrowSimulatorModal: React.FC<EscrowSimulatorModalProps> = ({
     </div>
   );
 };
+
+// Hooks live in the content component so that toggling `isOpen` never changes the hook order.
+export const EscrowSimulatorModal: React.FC<EscrowSimulatorModalProps> = ({ vehicle, ...rest }) =>
+  rest.isOpen && vehicle ? <EscrowSimulatorModalContent vehicle={vehicle} {...rest} /> : null;

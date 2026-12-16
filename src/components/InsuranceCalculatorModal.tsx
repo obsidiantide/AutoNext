@@ -55,14 +55,15 @@ export interface InsuranceCalculatorModalProps {
 
 type TabType = 'calculator' | 'compulsory' | 'kasko' | 'guide' | 'policy';
 
-export const InsuranceCalculatorModal: React.FC<InsuranceCalculatorModalProps> = ({
+type InsuranceCalculatorModalContentProps = Omit<InsuranceCalculatorModalProps, 'vehicle'> & { vehicle: Vehicle };
+
+const InsuranceCalculatorModalContent: React.FC<InsuranceCalculatorModalContentProps> = ({
   isOpen,
   vehicle,
   currency,
   lang,
   onClose
 }) => {
-  if (!isOpen || !vehicle) return null;
 
   // Active Tab
   const [activeTab, setActiveTab] = useState<TabType>('calculator');
@@ -1185,3 +1186,7 @@ Elektron İmza ID: ${issuedCertificate.digitalSignatureId}`;
     </div>
   );
 };
+
+// Hooks live in the content component so that toggling `isOpen` never changes the hook order.
+export const InsuranceCalculatorModal: React.FC<InsuranceCalculatorModalProps> = ({ vehicle, ...rest }) =>
+  rest.isOpen && vehicle ? <InsuranceCalculatorModalContent vehicle={vehicle} {...rest} /> : null;
