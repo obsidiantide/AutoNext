@@ -53,7 +53,7 @@ interface MarkSafeModalProps {
 
 type TabType = 'radar' | 'simulator' | 'presets' | 'checklist' | 'exam' | 'certificate' | 'registry';
 
-export const MarkSafeModal: React.FC<MarkSafeModalProps> = ({
+const MarkSafeModalContent: React.FC<MarkSafeModalProps> = ({
   isOpen,
   onClose,
   currency = 'AZN'
@@ -136,7 +136,6 @@ export const MarkSafeModal: React.FC<MarkSafeModalProps> = ({
   const simResult = useMemo(() => executeMarkSimulation(simInput), [simInput]);
   const sanctionResult = useMemo(() => calculateMarkSanction(violationType), [violationType]);
 
-  if (!isOpen) return null;
 
   // Handlers
   const handleCorridorSelect = (corridor: MarkCorridorAsset) => {
@@ -1235,3 +1234,7 @@ export const MarkSafeModal: React.FC<MarkSafeModalProps> = ({
     </div>
   );
 };
+
+// Hooks live in the content component so that toggling `isOpen` never changes the hook order.
+export const MarkSafeModal: React.FC<MarkSafeModalProps> = (props) =>
+  props.isOpen ? <MarkSafeModalContent {...props} /> : null;

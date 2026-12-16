@@ -63,7 +63,7 @@ export type ModalTab =
   | 'certificate'
   | 'registry';
 
-export const AxleLoadModal: React.FC<AxleLoadModalProps> = ({
+const AxleLoadModalContent: React.FC<AxleLoadModalProps> = ({
   isOpen,
   onClose,
   vehicle,
@@ -100,7 +100,6 @@ export const AxleLoadModal: React.FC<AxleLoadModalProps> = ({
   // Registry search
   const [registrySearch, setRegistrySearch] = useState<string>('');
 
-  if (!isOpen) return null;
 
   // Sync axle weights when vehicle config changes
   const handleConfigChange = (newConfig: VehicleConfigType) => {
@@ -1335,3 +1334,7 @@ Doğrulama: ${activeCertificate.qrPayload}`;
     </div>
   );
 };
+
+// Hooks live in the content component so that toggling `isOpen` never changes the hook order.
+export const AxleLoadModal: React.FC<AxleLoadModalProps> = (props) =>
+  props.isOpen ? <AxleLoadModalContent {...props} /> : null;

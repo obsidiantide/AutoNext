@@ -67,14 +67,13 @@ export interface TaxiComplianceModalProps {
 
 type TabType = 'compliance' | 'profit' | 'pass' | 'centers';
 
-export const TaxiComplianceModal: React.FC<TaxiComplianceModalProps> = ({
+const TaxiComplianceModalContent: React.FC<TaxiComplianceModalProps> = ({
   isOpen,
   onClose,
   vehicle,
   currency,
   lang
 }) => {
-  if (!isOpen) return null;
 
   // Active Tab
   const [activeTab, setActiveTab] = useState<TabType>('compliance');
@@ -1275,3 +1274,7 @@ export const TaxiComplianceModal: React.FC<TaxiComplianceModalProps> = ({
     </div>
   );
 };
+
+// Hooks live in the content component so that toggling `isOpen` never changes the hook order.
+export const TaxiComplianceModal: React.FC<TaxiComplianceModalProps> = (props) =>
+  props.isOpen ? <TaxiComplianceModalContent {...props} /> : null;

@@ -34,7 +34,7 @@ export interface DiplomaticComplianceModalProps {
 
 type TabType = 'checklist' | 'plate' | 'customs' | 'missions' | 'exam' | 'certificate';
 
-export const DiplomaticComplianceModal: React.FC<DiplomaticComplianceModalProps> = ({
+const DiplomaticComplianceModalContent: React.FC<DiplomaticComplianceModalProps> = ({
   isOpen,
   onClose,
   vehicle,
@@ -73,7 +73,6 @@ export const DiplomaticComplianceModal: React.FC<DiplomaticComplianceModalProps>
   const [certSearchQuery, setCertSearchQuery] = useState<string>('');
   const [copiedCode, setCopiedCode] = useState<boolean>(false);
 
-  if (!isOpen) return null;
 
   const currentCountry = useMemo<MissionCountry>(() => {
     return MISSION_COUNTRIES.find(c => c.code === selectedCountryCode) || MISSION_COUNTRIES[0];
@@ -1132,3 +1131,7 @@ export const DiplomaticComplianceModal: React.FC<DiplomaticComplianceModalProps>
     </div>
   );
 };
+
+// Hooks live in the content component so that toggling `isOpen` never changes the hook order.
+export const DiplomaticComplianceModal: React.FC<DiplomaticComplianceModalProps> = (props) =>
+  props.isOpen ? <DiplomaticComplianceModalContent {...props} /> : null;

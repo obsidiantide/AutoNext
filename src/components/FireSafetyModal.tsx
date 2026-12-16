@@ -57,7 +57,7 @@ interface FireSafetyModalProps {
 
 type TabType = 'audit' | 'extinguisher' | 'simulator' | 'hydrant' | 'stations' | 'exam' | 'certificate';
 
-export const FireSafetyModal: React.FC<FireSafetyModalProps> = ({
+const FireSafetyModalContent: React.FC<FireSafetyModalProps> = ({
   isOpen,
   onClose,
   currency = 'AZN',
@@ -161,7 +161,6 @@ export const FireSafetyModal: React.FC<FireSafetyModalProps> = ({
     return correct;
   }, [examAnswers]);
 
-  if (!isOpen) return null;
 
   // Preset handler
   const handleSelectPreset = (preset: VehicleFirePreset) => {
@@ -1419,3 +1418,7 @@ export const FireSafetyModal: React.FC<FireSafetyModalProps> = ({
     </div>
   );
 };
+
+// Hooks live in the content component so that toggling `isOpen` never changes the hook order.
+export const FireSafetyModal: React.FC<FireSafetyModalProps> = (props) =>
+  props.isOpen ? <FireSafetyModalContent {...props} /> : null;
