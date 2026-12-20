@@ -16,6 +16,8 @@ export function useIntersectionObserver(
   const [entry, setEntry] = useState<IntersectionObserverEntry>();
 
   const frozen = entry?.isIntersecting && freezeOnceVisible;
+  // Stable primitive key so array thresholds don't re-create the observer every render.
+  const thresholdKey = Array.isArray(threshold) ? threshold.join(',') : String(threshold);
 
   useEffect(() => {
     const node = elementRef?.current;
@@ -23,7 +25,12 @@ export function useIntersectionObserver(
 
     if (!hasIOSupport || frozen || !node) return;
 
-    const observerParams = { threshold, root, rootMargin };
+    const parsedThreshold = thresholdKey.split(',').map(Number);
+    const observerParams = {
+      threshold: parsedThreshold.length === 1 ? parsedThreshold[0] : parsedThreshold,
+      root,
+      rootMargin,
+    };
     const observer = new IntersectionObserver(([entry]) => {
       setEntry(entry);
     }, observerParams);
@@ -31,7 +38,7 @@ export function useIntersectionObserver(
     observer.observe(node);
 
     return () => observer.disconnect();
-  }, [elementRef?.current, JSON.stringify(threshold), root, rootMargin, frozen]);
+  }, [elementRef, thresholdKey, root, rootMargin, frozen]);
 
   return entry;
 }

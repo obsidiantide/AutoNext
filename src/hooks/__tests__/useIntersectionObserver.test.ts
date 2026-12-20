@@ -47,5 +47,17 @@ describe('useIntersectionObserver', () => {
     
     expect(disconnectMock).toHaveBeenCalled();
   });
-});
 
+  it('should not re-create the observer when an equal array threshold is passed on re-render', () => {
+    const ref = { current: document.createElement('div') };
+
+    const { rerender } = renderHook(() =>
+      useIntersectionObserver(ref, { threshold: [0, 0.5, 1] })
+    );
+    rerender();
+    rerender();
+
+    expect(observeMock).toHaveBeenCalledTimes(1);
+    expect(disconnectMock).not.toHaveBeenCalled();
+  });
+});
