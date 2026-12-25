@@ -1,13 +1,18 @@
 # 🚗 AutoNext Pro — Autonomous Automotive Marketplace & Intelligence Platform
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](https://github.com/Mister-Robot-Cat/AutoNext)
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](https://opensource.org/licenses/MIT)
+[![CI](https://github.com/obsidiantide/AutoNext/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/obsidiantide/AutoNext/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/obsidiantide/AutoNext?sort=semver)](https://github.com/obsidiantide/AutoNext/releases)
+[![Tests](https://img.shields.io/badge/tests-3778%20passing-brightgreen)](https://github.com/obsidiantide/AutoNext/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React_19-20232A?style=flat&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
 
 **AutoNext Pro** is a high-performance, next-generation automotive marketplace and valuation ecosystem designed and developed by [@Mister-Robot-Cat](https://github.com/Mister-Robot-Cat). It combines machine learning price intelligence, an interactive digital damage inspection framework, multi-criteria comparison engine, and localized real-time auto-financing.
+
+
+![AutoNext home page](docs/screenshot.jpg)
 
 ---
 
@@ -73,7 +78,7 @@
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/Mister-Robot-Cat/AutoNext.git
+git clone https://github.com/obsidiantide/AutoNext.git
 cd AutoNext
 npm install
 ```
@@ -131,4 +136,4 @@ autonext/
 
 Developed by **[@Mister-Robot-Cat](https://github.com/Mister-Robot-Cat)**.
 
-All rights reserved © 2026 AutoNext Pro.
+Released under the [MIT License](LICENSE) © 2026 Muzaffar Nasirov.
