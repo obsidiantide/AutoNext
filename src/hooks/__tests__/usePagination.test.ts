@@ -59,4 +59,28 @@ describe('usePagination', () => {
     });
     expect(result.current.currentPage).toBe(3);
   });
+
+  it('should clamp the current page when total items shrink', () => {
+    const { result, rerender } = renderHook(
+      ({ totalItems }) => usePagination({ totalItems, initialPage: 5 }),
+      { initialProps: { totalItems: 60 } },
+    );
+    expect(result.current.currentPage).toBe(5);
+    rerender({ totalItems: 20 });
+    expect(result.current.totalPages).toBe(2);
+    expect(result.current.currentPage).toBe(2);
+    act(() => {
+      result.current.prevPage();
+    });
+    expect(result.current.currentPage).toBe(1);
+  });
+
+  it('should clamp the current page when the page size grows', () => {
+    const { result } = renderHook(() => usePagination({ totalItems: 50, initialPage: 5 }));
+    act(() => {
+      result.current.setPageSize(25);
+    });
+    expect(result.current.totalPages).toBe(2);
+    expect(result.current.currentPage).toBe(2);
+  });
 });
