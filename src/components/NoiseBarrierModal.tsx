@@ -1,26 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  X,
-  Volume2,
-  VolumeX,
-  Shield,
-  ShieldAlert,
-  ShieldCheck,
-  Activity,
-  Sliders,
-  CheckCircle2,
-  AlertTriangle,
-  Award,
-  Search,
-  Printer,
-  Copy,
-  Check,
-  ChevronRight,
-  Info,
-  Car,
-  FileText,
-  RotateCcw,
-} from 'lucide-react';
+import { X, Volume2, VolumeX, ShieldAlert, ShieldCheck, Activity, CheckCircle2, Award, Search, Printer, Copy, Check, ChevronRight, Info, Car, FileText, RotateCcw } from 'lucide-react';
 import { Currency, Vehicle } from '../types/vehicle';
 import {
   NoiseBarrierCorridor,

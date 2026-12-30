@@ -25,32 +25,7 @@ import {
 import { useScrollLock } from '../hooks/useScrollLock';
 import { useKeyPress } from '../hooks/useKeyPress';
 import { useCopyToClipboard } from '../hooks/useCopyToClipboard';
-import { 
-  X, 
-  Fuel, 
-  Search, 
-  MapPin, 
-  Navigation, 
-  Clock, 
-  Sparkles, 
-  Zap, 
-  CheckCircle, 
-  Copy, 
-  Check, 
-  Printer, 
-  CreditCard, 
-  Car, 
-  Route as RouteIcon, 
-  Scale, 
-  Info, 
-  Building2, 
-  Gauge, 
-  Sliders, 
-  Percent,
-  CheckCircle2,
-  FileText,
-  Phone
-} from 'lucide-react';
+import { X, Fuel, Search, MapPin, Navigation, Copy, Check, Printer, Route as RouteIcon, Scale, Info, Gauge, Sliders, CheckCircle2, FileText } from 'lucide-react';
 
 export interface FuelStationModalProps {
   isOpen: boolean;

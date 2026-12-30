@@ -1,46 +1,8 @@
 import React, { useState, useMemo } from 'react';
-import {
-  X,
-  ShieldAlert,
-  Radio,
-  Sliders,
-  CheckCircle2,
-  FileCheck,
-  Search,
-  Printer,
-  Copy,
-  Layers,
-  Sparkles,
-  ArrowRight,
-  TrendingDown,
-  Info,
-  MapPin,
-  Maximize2,
-  Minimize2,
-  Gauge,
-  Activity,
-  AlertTriangle,
-  Volume2,
-  VolumeX,
-  Truck,
-  RotateCcw,
-} from 'lucide-react';
+import { X, ShieldAlert, Radio, Sliders, CheckCircle2, FileCheck, Search, Printer, Copy, Layers, ArrowRight, MapPin, Gauge, Activity, AlertTriangle, Volume2, VolumeX, Truck, RotateCcw } from 'lucide-react';
 import { Currency } from '../types/vehicle';
 import { formatPrice } from '../utils/i18n';
-import {
-  BridgeClearanceType,
-  LaserSensorTechnology,
-  ClearanceStatus,
-  DivertAction,
-  RoadSurfaceFriction,
-  OverheightBridgeAsset,
-  OverheightVehiclePreset,
-  OverheightSimulationInput,
-  OverheightSimulationResult,
-  OverheightCertificate,
-  calculateOverheightPhysics,
-  generateOverheightCertificate,
-} from '../utils/overheightSafeCompliance';
+import { RoadSurfaceFriction, OverheightBridgeAsset, OverheightVehiclePreset, OverheightSimulationInput, OverheightSimulationResult, OverheightCertificate, calculateOverheightPhysics, generateOverheightCertificate } from '../utils/overheightSafeCompliance';
 import {
   MOCK_OVERHEIGHT_BRIDGES,
   MOCK_OVERHEIGHT_VEHICLE_PRESETS,

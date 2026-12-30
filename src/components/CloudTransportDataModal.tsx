@@ -1,32 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import {
-  Cloud,
-  Server,
-  Database,
-  ShieldCheck,
-  ShieldAlert,
-  Search,
-  CheckCircle2,
-  AlertTriangle,
-  Cpu,
-  Activity,
-  Copy,
-  Printer,
-  Award,
-  Zap,
-  Truck,
-  Building,
-  RefreshCw,
-  ExternalLink,
-  X,
-  Sliders,
-  Layers,
-  HardDrive,
-  Network,
-  Clock,
-  Sparkles,
-  Check,
-} from 'lucide-react';
+import { Cloud, Server, Database, ShieldCheck, Search, CheckCircle2, AlertTriangle, Cpu, Activity, Copy, Printer, Award, X, Sliders, Layers, Network, Check } from 'lucide-react';
 import { Vehicle } from '../types/vehicle';
 import {
   Currency,
