@@ -36,8 +36,14 @@ export function calculateCarLoan(
   }
 
   const monthlyRate = annualInterestRate / 100 / 12;
-  const rateFactor = Math.pow(1 + monthlyRate, termMonths);
-  const monthlyPayment = Math.round((principal * (monthlyRate * rateFactor)) / (rateFactor - 1));
+  let monthlyPayment: number;
+  if (monthlyRate <= 0) {
+    // Interest-free installment plans: the annuity formula degenerates to 0/0
+    monthlyPayment = Math.round(principal / termMonths);
+  } else {
+    const rateFactor = Math.pow(1 + monthlyRate, termMonths);
+    monthlyPayment = Math.round((principal * (monthlyRate * rateFactor)) / (rateFactor - 1));
+  }
   const totalRepayment = monthlyPayment * termMonths;
   const totalInterest = Math.max(0, totalRepayment - principal);
   const bankCommission = Math.round(principal * (commissionPercent / 100));
