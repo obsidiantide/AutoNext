@@ -10,6 +10,10 @@ export interface LoanCalculationResult {
   minimumRequiredIncome: number;
 }
 
+function safeNonNegative(value: number): number {
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
 /**
  * Calculates monthly annuity car loan payment and financial breakdown
  */
@@ -20,6 +24,13 @@ export function calculateCarLoan(
   annualInterestRate: number,
   commissionPercent: number = 0.5
 ): LoanCalculationResult {
+  // Form inputs can be empty, negative or out of range; never let them leak NaN into the UI
+  carPriceAzn = safeNonNegative(carPriceAzn);
+  downPaymentPercent = Math.min(100, safeNonNegative(downPaymentPercent));
+  termMonths = Math.floor(safeNonNegative(termMonths));
+  annualInterestRate = safeNonNegative(annualInterestRate);
+  commissionPercent = safeNonNegative(commissionPercent);
+
   const downPaymentAmount = Math.round(carPriceAzn * (downPaymentPercent / 100));
   const principal = Math.max(0, carPriceAzn - downPaymentAmount);
 
@@ -36,8 +47,14 @@ export function calculateCarLoan(
   }
 
   const monthlyRate = annualInterestRate / 100 / 12;
-  const rateFactor = Math.pow(1 + monthlyRate, termMonths);
-  const monthlyPayment = Math.round((principal * (monthlyRate * rateFactor)) / (rateFactor - 1));
+  let monthlyPayment: number;
+  if (monthlyRate <= 0) {
+    // Interest-free installment plans: the annuity formula degenerates to 0/0
+    monthlyPayment = Math.round(principal / termMonths);
+  } else {
+    const rateFactor = Math.pow(1 + monthlyRate, termMonths);
+    monthlyPayment = Math.round((principal * (monthlyRate * rateFactor)) / (rateFactor - 1));
+  }
   const totalRepayment = monthlyPayment * termMonths;
   const totalInterest = Math.max(0, totalRepayment - principal);
   const bankCommission = Math.round(principal * (commissionPercent / 100));

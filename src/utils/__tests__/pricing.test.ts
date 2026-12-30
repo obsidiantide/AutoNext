@@ -23,6 +23,49 @@ describe('Pricing & Loan Evaluation Engine', () => {
       expect(result.monthlyPayment).toBe(0);
       expect(result.totalInterest).toBe(0);
     });
+
+    it('splits principal evenly for interest-free installment plans', () => {
+      const result = calculateCarLoan(48000, 25, 36, 0, 0);
+
+      expect(result.principal).toBe(36000);
+      expect(result.monthlyPayment).toBe(1000);
+      expect(result.totalRepayment).toBe(36000);
+      expect(result.totalInterest).toBe(0);
+      expect(result.minimumRequiredIncome).toBe(2200);
+    });
+
+    it('clamps down payment above 100% to the full car price', () => {
+      const result = calculateCarLoan(30000, 150, 24, 14.5);
+
+      expect(result.downPaymentAmount).toBe(30000);
+      expect(result.principal).toBe(0);
+      expect(result.monthlyPayment).toBe(0);
+    });
+
+    it('treats negative down payment and rates as zero', () => {
+      const result = calculateCarLoan(24000, -10, 24, -5, -1);
+
+      expect(result.downPaymentAmount).toBe(0);
+      expect(result.principal).toBe(24000);
+      expect(result.monthlyPayment).toBe(1000);
+      expect(result.bankCommission).toBe(0);
+    });
+
+    it('never returns NaN for empty or non-numeric form values', () => {
+      const result = calculateCarLoan(Number.NaN, 20, Number.NaN, Number.POSITIVE_INFINITY);
+
+      for (const value of Object.values(result)) {
+        expect(Number.isNaN(value)).toBe(false);
+      }
+      expect(result.monthlyPayment).toBe(0);
+    });
+
+    it('rounds fractional terms down to whole months', () => {
+      const fractional = calculateCarLoan(50000, 20, 36.7, 14.5, 1.0);
+      const whole = calculateCarLoan(50000, 20, 36, 14.5, 1.0);
+
+      expect(fractional).toEqual(whole);
+    });
   });
 
   describe('evaluateMarketDeal', () => {
