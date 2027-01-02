@@ -5,6 +5,10 @@ import {
   AmortizationYearSummary,
 } from '../types/amortization';
 
+function toNonNegative(value: number): number {
+  return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
 /**
  * Calculates a complete monthly loan amortization schedule and yearly matrix breakdown.
  * Supports extra monthly payments with early payoff calculations.
@@ -12,15 +16,15 @@ import {
 export function calculateAmortizationSchedule(
   options: AmortizationCalculationOptions
 ): AmortizationSchedule {
-  const {
-    carPrice,
-    downPaymentPercent,
-    termMonths,
-    annualInterestRate,
-    extraMonthlyPayment = 0,
-  } = options;
+  // Form fields can hand us NaN, fractional terms or out-of-range values while
+  // the user is typing; normalize them so the schedule never contains NaN rows.
+  const carPrice = toNonNegative(options.carPrice);
+  const downPaymentPercent = Math.min(100, toNonNegative(options.downPaymentPercent));
+  const termMonths = Math.floor(toNonNegative(options.termMonths));
+  const annualInterestRate = toNonNegative(options.annualInterestRate);
+  const extraMonthlyPayment = toNonNegative(options.extraMonthlyPayment ?? 0);
 
-  const downPaymentAmount = Math.round(carPrice * (Math.max(0, downPaymentPercent) / 100));
+  const downPaymentAmount = Math.round(carPrice * (downPaymentPercent / 100));
   const principal = Math.max(0, carPrice - downPaymentAmount);
 
   // Edge case: No loan or invalid term
@@ -31,7 +35,7 @@ export function calculateAmortizationSchedule(
       downPaymentAmount,
       principal: 0,
       annualInterestRate,
-      termMonths: Math.max(0, termMonths),
+      termMonths,
       monthlyPayment: 0,
       totalPayment: 0,
       totalInterest: 0,
@@ -76,7 +80,7 @@ export function calculateAmortizationSchedule(
   let currentBalance = principal;
   let cumulativePrincipal = 0;
   let cumulativeInterest = 0;
-  const extra = Math.max(0, extraMonthlyPayment);
+  const extra = extraMonthlyPayment;
 
   for (let month = 1; month <= termMonths && currentBalance > 0; month++) {
     const interestPayment = monthlyRate === 0 ? 0 : Math.round(currentBalance * monthlyRate);

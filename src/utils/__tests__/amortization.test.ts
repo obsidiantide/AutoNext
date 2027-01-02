@@ -149,6 +149,56 @@ describe('Loan Amortization Engine (calculateAmortizationSchedule)', () => {
     expect(schedule.monthlyPayment).toBe(0);
   });
 
+  it('treats NaN inputs as empty instead of producing NaN rows', () => {
+    const schedule = calculateAmortizationSchedule({
+      carPrice: Number.NaN,
+      downPaymentPercent: 20,
+      termMonths: 36,
+      annualInterestRate: 14,
+    });
+
+    expect(schedule.principal).toBe(0);
+    expect(schedule.monthlyPayment).toBe(0);
+    expect(schedule.periods).toHaveLength(0);
+  });
+
+  it('floors fractional terms so the loan is fully repaid in the last period', () => {
+    const schedule = calculateAmortizationSchedule({
+      carPrice: 30000,
+      downPaymentPercent: 0,
+      termMonths: 24.7,
+      annualInterestRate: 12,
+    });
+
+    expect(schedule.termMonths).toBe(24);
+    expect(schedule.periods).toHaveLength(24);
+    expect(schedule.periods[23].remainingBalance).toBe(0);
+  });
+
+  it('clamps down payment above 100% and ignores negative rates and extras', () => {
+    const overpaid = calculateAmortizationSchedule({
+      carPrice: 40000,
+      downPaymentPercent: 150,
+      termMonths: 36,
+      annualInterestRate: 10,
+    });
+    expect(overpaid.downPaymentAmount).toBe(40000);
+    expect(overpaid.principal).toBe(0);
+
+    const negative = calculateAmortizationSchedule({
+      carPrice: 12000,
+      downPaymentPercent: 0,
+      termMonths: 12,
+      annualInterestRate: -5,
+      extraMonthlyPayment: -200,
+    });
+    expect(negative.annualInterestRate).toBe(0);
+    expect(negative.extraMonthlyPayment).toBe(0);
+    expect(negative.monthlyPayment).toBe(1000);
+    expect(negative.totalInterest).toBe(0);
+    expect(negative.periods.every((p) => p.interestPayment >= 0)).toBe(true);
+  });
+
   it('exports schedule properly to formatted CSV string', () => {
     const schedule = calculateAmortizationSchedule({
       carPrice: 20000,
